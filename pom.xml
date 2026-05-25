@@ -28,7 +28,7 @@
         <module>yudao-module-wms</module>
 <!-- 请参考 https://doc.iocoder.cn/ai/build/ 文档，完成 AI 模块的启动！！！ -->
         <module>yudao-module-ai</module>
-        <module>youdao-module-demo</module>
+        <module>yudao-module-demo</module>
     </modules>
 
     <name>${project.artifactId}</name>
