@@ -4,6 +4,8 @@ import cn.iocoder.yudao.framework.datapermission.core.rule.dept.DeptDataPermissi
 import cn.iocoder.yudao.framework.datapermission.core.rule.dept.DeptDataPermissionRuleCustomizer;
 import cn.iocoder.yudao.module.demo.dal.dataobject.category.CategoryDO;
 import cn.iocoder.yudao.module.demo.dal.dataobject.group.DemoGroupDO;
+import cn.iocoder.yudao.module.demo.dal.dataobject.pkg.PackageDO;
+import cn.iocoder.yudao.module.demo.dal.dataobject.packageitem.PackageItemDO;
 import cn.iocoder.yudao.module.demo.dal.dataobject.smbmsrole.SmbmsRoleDO;
 import cn.iocoder.yudao.module.demo.dal.dataobject.smbmsuser.SmbmsUserDO;
 import cn.iocoder.yudao.module.demo.dal.dataobject.student.StudentDO;
@@ -44,6 +46,8 @@ public class DemoDataPermissionConfiguration {
             rule.addDeptColumn(CategoryDO.class);   // demo_category 表
             rule.addDeptColumn(SmbmsRoleDO.class);  // demo_smbms_role 表
             rule.addDeptColumn(SmbmsUserDO.class);  // demo_smbms_user 表
+            rule.addDeptColumn(PackageDO.class);    // cm_package 表
+            rule.addDeptColumn(PackageItemDO.class); // cm_package_item 表
 
             // ==================== 用户级过滤（WHERE user_id = ?） ====================
             // 仅当角色数据权限选"仅本人数据"时生效
@@ -52,6 +56,8 @@ public class DemoDataPermissionConfiguration {
             rule.addUserColumn(CategoryDO.class);   // demo_category 表
             rule.addUserColumn(SmbmsRoleDO.class);  // demo_smbms_role 表
             rule.addUserColumn(SmbmsUserDO.class);  // demo_smbms_user 表
+            rule.addUserColumn(PackageDO.class);    // cm_package 表
+            rule.addUserColumn(PackageItemDO.class); // cm_package_item 表
         };
     }
 

@@ -62,7 +62,7 @@ yudao-module-system/        # Auth, users, roles, menus, tenants, dept, dict, ma
 yudao-module-infra/         # Config, file storage, job scheduling, API logs, WebSocket
 yudao-module-{bpm,pay,mp,member,mall,crm,erp,mes,wms,iot,ai,report}  # Business modules
 
-youdao-module-demo/         # Reference module for generating new modules
+yudao-module-demo/         # Reference module for generating new modules
 ```
 
 The startup class `YudaoServerApplication` scans `${yudao.info.base-package}.server` and `${yudao.info.base-package}.module`.
@@ -123,6 +123,30 @@ Key `application.yaml` settings: Spring cache uses Redis, MyBatis uses logical d
 - **SaaS multi-tenancy**: enabled via `yudao.tenant.enable` — isolates data by tenant_id. Tenant ID is transparently appends to queries. Ignore certain tables/caches/URLs via `yudao.tenant.ignore-*`.
 - **Row-level data permissions**: `yudao-spring-boot-starter-biz-data-permission` — users see only subset of data based on their dept/role.
 
+### Data Permission Setup (for new modules/entities)
+
+When adding a new entity that needs data permission filtering, three steps are required:
+
+**1. Ensure the table and DO have `dept_id` and `user_id` fields** (both NOT NULL). The DO must extend `BaseDO`.
+
+**2. Populate userId/deptId in the create method:**
+```java
+import static cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils.getLoginUserId;
+import static cn.iocoder.yudao.framework.security.core.util.SecurityFrameworkUtils.getLoginUserDeptId;
+
+// In the create method, before insert:
+smbmsRole.setUserId(getLoginUserId());
+smbmsRole.setDeptId(getLoginUserDeptId());
+```
+
+**3. Register the DO in the module's data permission configuration** (e.g. `DemoDataPermissionConfiguration`):
+```java
+rule.addDeptColumn(SmbmsRoleDO.class);  // WHERE dept_id = ?
+rule.addUserColumn(SmbmsRoleDO.class);  // WHERE user_id = ? ("仅本人数据" mode)
+```
+
+The pom.xml must include the `yudao-spring-boot-starter-biz-data-permission` dependency.
+
 ## Code Generation
 
-The platform includes code generators (`yudao-module-infra` handles this) to scaffold CRUD modules — generates Java controller/service/DO/mapper, Vue frontend, SQL, and API docs. Reference `youdao-module-demo` and `youdao-module-demo/pom.xml` for the generated module template.
+The platform includes code generators (`yudao-module-infra` handles this) to scaffold CRUD modules — generates Java controller/service/DO/mapper, Vue frontend, SQL, and API docs. Reference `yudao-module-demo` and `yudao-module-demo/pom.xml` for the generated module template.
